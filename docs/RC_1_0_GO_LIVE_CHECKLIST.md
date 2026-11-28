@@ -84,6 +84,14 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] **Não publicar V2 sem preparar allowlists** `TELEGRAM_ALLOWED_CHAT_IDS` e `TELEGRAM_ALLOWED_USER_IDS`: por desenho, a ausência delas rejeita TODOS os cadastros. Revalidar bot, cadastros, alertas e rotação de token em ambiente sintético.
 - [ ] Resolver riscos de idempotência/offset em falhas do polling e autorização por perfil antes de alterar produção. Sem mudança no Web App, Production, propriedades ou gatilhos.
 
+### Incidente Telegram — 27/11/2026 (credencial exposta em mensagem de erro; ação urgente)
+
+- [x] Usuário compartilhou 3 falhas reais do `processarTelegramPolling`: 27/11 às 10:43:41 (0 s, sem log); 27/11 às 08:11:41 (480,18 s, erro interno Google); 26/11 às 12:22:41 (5,302 s, `Address unavailable` em `getUpdates`). **O log expôs o token integral do bot embutido na URL. NÃO registrar nem copiar o token, URL completa ou qualquer credencial para este repositório.**
+- [x] Causa técnica do vazamento confirmada na cópia V53: `Código.js`, `processarTelegramPolling`, chamada `UrlFetchApp.fetch(url)` sem `try/catch` ao redor da requisição, linha ~2401; exceção de rede pode registrar URL contendo token. V53 também registra o último `update_id` como processado mesmo após erro de negócio: risco de perda não confirmada de lançamento. São achados estáticos; execução real não foi adulterada.
+- [ ] **URGENTE** revogar/rotacionar token no BotFather em janela coordenada: preparar leitura do token por Script Properties, garantir atualizações em TODOS os consumidores do bot, atualizar propriedade de forma privada, validar polling e registros com dados autorizados e revogar token antigo. Nunca enviar token ao chat/Drive/GitHub. Até a rotação, tratar token antigo como comprometido.
+- [ ] Implementar tratamento seguro de erro de `getUpdates` sem ecoar URL e logs sanitizados; corrigir consistência de `LAST_TELEGRAM_UPDATE_ID` e idempotência dos lançamentos (principalmente lubrificação), evitando reprocessar ou descartar updates indevidamente; validar em projeto e bot isolados.
+- [ ] Verificar integridade das lubrificações ao redor das falhas e confirmar qual acionador teve 38,1% de erro; `Concluído` não comprova gravação em planilha. **Não publicar stage V1/V2 nem alterar acionadores automaticamente.**
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
