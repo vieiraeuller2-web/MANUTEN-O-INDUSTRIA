@@ -92,6 +92,15 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Implementar tratamento seguro de erro de `getUpdates` sem ecoar URL e logs sanitizados; corrigir consistência de `LAST_TELEGRAM_UPDATE_ID` e idempotência dos lançamentos (principalmente lubrificação), evitando reprocessar ou descartar updates indevidamente; validar em projeto e bot isolados.
 - [ ] Verificar integridade das lubrificações ao redor das falhas e confirmar qual acionador teve 38,1% de erro; `Concluído` não comprova gravação em planilha. **Não publicar stage V1/V2 nem alterar acionadores automaticamente.**
 
+### Hotfix mínimo Telegram V3 — preparado em 28/11/2026 (NÃO PUBLICADO)
+
+- [x] Criado pacote privado `KRON_TELEGRAM_HOTFIX_V3.zip` de **scripts de transformação, testes e roteiro**, sem código-fonte completo e sem segredos. Aplica-se sobre cópia local atualizada do GAS, fora do repositório.
+- [x] Escopo proposto: **apenas `Código.js`**, lendo token em `TELEGRAM_BOT_TOKEN` (Script Properties), tratando exceções de rede e respostas da API sem ecoar URL/token, reduzindo logs de mensagens. Preserva o polling, os comandos, acionadores e as demais funções. **Não usar Stage V1/V2 para este corte emergencial.**
+- [x] Testado offline: **14/14** testes sobre cópia da V53; inclui erro de rede com URL contendo token sintético, resposta inválida, erro de API, consulta sem updates e processamento válido. Os demais 102 arquivos e manifesto permanecem idênticos.
+- [ ] **NÃO PUBLICAR sem preparação:** `TELEGRAM_BOT_TOKEN` precisa estar configurada no projeto autorizado ANTES de ativar o código que a lê; caso contrário o bot para. Fazer backup HEAD novo, comparar diferenças, preparar janela e validar todos os consumidores (polling, alertas, Web Apps versionados).
+- [ ] Revogar token exposto via BotFather **em troca coordenada**, colocar token novo na propriedade sem expor a credencial e validar um lançamento de lubrificação autorizado. Depois revisar proteção por usuário/chat (Stage V2), idempotência/offset, rotas públicas e outros P0.
+- [ ] **Risco remanescente explícito:** o hotfix não resolve avanço de `LAST_TELEGRAM_UPDATE_ID` após falha de processamento. Corrigir depois com idempotência e reconciliação. Nenhum deploy, push, acionador ou propriedade foi alterado neste passo.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
