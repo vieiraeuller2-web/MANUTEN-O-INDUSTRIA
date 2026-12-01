@@ -145,6 +145,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Preparar corte autorizado: reconferir projeto e estado do offset sem divulgar valor, confirmar uso de alertas/consumidores externos e Web App v53, preservar lançamentos pendentes, validar V3 sobre backup local, definir janela curta. HEAD e v53 são independentes quanto à versão do código; revogação do token afeta também consumidores antigos que ainda usem o literal.
 - [ ] Rollback não pode restaurar token comprometido; caso V3 falhe, conter bot e corrigir com credencial nova em propriedade, preservando offset e deduplicação. Não declarar rollback operacional comprovado. Não alterar deploy versionado v53, acionadores ou Script Properties sem autorização específica; não ativar Enforcement.
 
+### Revalidação final V3 contra backup pré-corte — 01/12/2026
+
+- [x] Usuário executou novamente `testar_hotfix.mjs` comparando stage V3 com `KRON-GAS-PRE-CUTOVER-20261201-125318`: **14/14 testes offline aprovados**, apenas `Código.js` modificado, demais scripts e manifesto idênticos. Teste de falha de processamento documenta risco remanescente de avanço do offset. Não houve teste real de API.
+- [ ] Próximo passo: corte controlado do token comprometido no BotFather, com configuração privada de `TELEGRAM_BOT_TOKEN`, aplicação mínima no HEAD e conferência de execuções/polling/alertas. Não alterar ou limpar offset/deduplicação, não restaurar token comprometido. Se execução falhar, conter o fluxo e corrigir mantendo nova credencial. V53 versionada não é atualizada automaticamente ao salvar HEAD; revisar consumidores e promover somente mediante autorização específica. Nenhuma publicação ou alteração de propriedades efetuada pelo assistente.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
