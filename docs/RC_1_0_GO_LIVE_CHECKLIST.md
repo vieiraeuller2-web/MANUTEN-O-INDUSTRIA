@@ -139,6 +139,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] `processarTelegramPolling` lê e grava `LAST_TELEGRAM_UPDATE_ID` em Script Properties no HEAD e na V3; ausência informada no painel merece reconferência no projeto/conta corretos. Não criar, redefinir ou limpar a chave nem executar rotinas de reset. V3 mantém avanço em catch, risco pendente de perda de lançamento.
 - [ ] Último preflight: confirmar estado da chave sem divulgar valor, auditar referências do token comprometido nas versões 9/11 e dependências externas, confirmar gatilhos e consumidores ativos e janela de corte; rollback deve preservar leitura de propriedade e credencial nova. Não reproduzir IDs operacionais, tokens ou fontes privadas no GitHub. Nenhuma alteração em GAS ou deploy realizada.
 
+### Auditoria de versões antigas Telegram — 01/12/2026 (SEM PUBLICAÇÃO)
+
+- [x] Usuário clonou versões 9 e 11 em pastas privadas: 2 arquivos cada (`Código.js`, `appsscript.json`); varredura local apresentada sem ocorrências de literal no formato pesquisado, API Telegram, getUpdates ou setWebhook. Não comprova inexistência de consumidores externos; nenhuma alteração proposta nessas duas versões para o hotfix.
+- [ ] Preparar corte autorizado: reconferir projeto e estado do offset sem divulgar valor, confirmar uso de alertas/consumidores externos e Web App v53, preservar lançamentos pendentes, validar V3 sobre backup local, definir janela curta. HEAD e v53 são independentes quanto à versão do código; revogação do token afeta também consumidores antigos que ainda usem o literal.
+- [ ] Rollback não pode restaurar token comprometido; caso V3 falhe, conter bot e corrigir com credencial nova em propriedade, preservando offset e deduplicação. Não declarar rollback operacional comprovado. Não alterar deploy versionado v53, acionadores ou Script Properties sem autorização específica; não ativar Enforcement.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
