@@ -127,6 +127,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Conferir implementação do resolvedor `pmTgPrev_obterToken_` e inicialização/fallback de token, sem expor valores. Verificar presença das duas propriedades no projeto, identificar se alertas e polling utilizam o mesmo bot e preparar configuração compatível. Se houver fallback para global ou dependência em deployments versionados, revisar antes do corte. Não executar funções de configurar, testar envio, instalar trigger ou limpar controle.
 - [ ] Credencial exposta continua exigindo contenção urgente; não restaurar token revogado no rollback. Nenhuma alteração produtiva ou envio real realizado nesta etapa.
 
+### Fallback de credencial Telegram — 01/12/2026 (SEM PUBLICAÇÃO)
+
+- [x] Usuário forneceu função `pmTgPrev_obterToken_`: consulta Script Properties `TELEGRAM_TOKEN`, retorna se não vazia, senão tenta variável global `TELEGRAM_TOKEN`, e retorna vazio se indisponível. Usuário informa ausência de `TELEGRAM_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_IDS` e `LAST_TELEGRAM_UPDATE_ID` nas Script Properties do projeto INDUSTRIA. Não foram lidos valores.
+- [ ] Confirmar definição da variável global no HEAD e no V3, serviço/escopo de persistência do offset e consumidores versionados. Ausência da chave no painel não demonstra inexistência de offset em outro escopo; não inicializar, limpar ou sobrescrever offset. Se global for preservada e passar a ler `TELEGRAM_BOT_TOKEN`, fallback de alertas pode continuar compatível no HEAD; verificar antes do corte. Conferir configuração real de destinatários sem expor IDs.
+- [ ] Priorizar contenção da credencial comprometida: janela curta autorizada, revogação BotFather e configuração privada, plano de recuperação com credencial nova; não reusar token antigo nem publicar stages V1/V2. Nenhuma propriedade, acionador ou deployment alterado nesta etapa.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
