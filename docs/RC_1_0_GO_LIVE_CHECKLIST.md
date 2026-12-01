@@ -101,6 +101,14 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Revogar token exposto via BotFather **em troca coordenada**, colocar token novo na propriedade sem expor a credencial e validar um lançamento de lubrificação autorizado. Depois revisar proteção por usuário/chat (Stage V2), idempotência/offset, rotas públicas e outros P0.
 - [ ] **Risco remanescente explícito:** o hotfix não resolve avanço de `LAST_TELEGRAM_UPDATE_ID` após falha de processamento. Corrigir depois com idempotência e reconciliação. Nenhum deploy, push, acionador ou propriedade foi alterado neste passo.
 
+### Validação local e preparação do corte Telegram — 01/12/2026 (SEM PUBLICAÇÃO)
+
+- [x] Usuário executou `preparar_hotfix.mjs` e `testar_hotfix.mjs` no computador: **14/14 testes offline aprovados**; stage privado `KRON-GAS-TELEGRAM-HOTFIX-V3` com 103 arquivos; somente `Código.js` alterado, outros scripts e manifesto idênticos; nenhuma autenticação clasp copiada.
+- [x] Confirmada limitação do V3: teste de falha de processamento documenta que o risco de avanço do offset permanece; aprovação offline não equivale a homologação real.
+- [ ] Próximo gate: exportar HEAD atualizado em pasta privada nova, comparar hashes individuais com V53, verificar implantações e inventariar todos os consumidores do token (incluindo alertas e Web Apps versionados) sem imprimir segredos. Se houver drift, interromper e reavaliar patch. Preservar backup e preparar rollback que use a credencial nova, nunca a revogada.
+- [ ] Após preflight e autorização explícita de janela: coordenar troca do token via BotFather, configurar `TELEGRAM_BOT_TOKEN` de modo privado, aplicar hotfix mínimo compatível e validar polling e alertas, sem gravações de teste na base operacional. Não confundir alteração de HEAD com atualização de deployments versionados.
+- [ ] Somente após contenção da credencial exposta, avançar para correção de offset/idempotência e demais gates de segurança. Manter Enforcement OFF; sem publicar Stage V1/V2.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
