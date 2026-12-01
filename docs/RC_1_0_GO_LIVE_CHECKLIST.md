@@ -133,6 +133,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Confirmar definição da variável global no HEAD e no V3, serviço/escopo de persistência do offset e consumidores versionados. Ausência da chave no painel não demonstra inexistência de offset em outro escopo; não inicializar, limpar ou sobrescrever offset. Se global for preservada e passar a ler `TELEGRAM_BOT_TOKEN`, fallback de alertas pode continuar compatível no HEAD; verificar antes do corte. Conferir configuração real de destinatários sem expor IDs.
 - [ ] Priorizar contenção da credencial comprometida: janela curta autorizada, revogação BotFather e configuração privada, plano de recuperação com credencial nova; não reusar token antigo nem publicar stages V1/V2. Nenhuma propriedade, acionador ou deployment alterado nesta etapa.
 
+### Compatibilidade da variável global e offset — 01/12/2026 (SEM PUBLICAÇÃO)
+
+- [x] Usuário confirmou por inspeção local: HEAD declara `TELEGRAM_TOKEN` como literal; V3 mantém o mesmo identificador global, inicializado a partir de Script Properties `TELEGRAM_BOT_TOKEN` (ou vazio). O fallback de `pmTgPrev_obterToken_` é, portanto, estruturalmente compatível no mesmo código HEAD após configurar a propriedade; ainda não testado em execução real dos alertas.
+- [x] `processarTelegramPolling` lê e grava `LAST_TELEGRAM_UPDATE_ID` em Script Properties no HEAD e na V3; ausência informada no painel merece reconferência no projeto/conta corretos. Não criar, redefinir ou limpar a chave nem executar rotinas de reset. V3 mantém avanço em catch, risco pendente de perda de lançamento.
+- [ ] Último preflight: confirmar estado da chave sem divulgar valor, auditar referências do token comprometido nas versões 9/11 e dependências externas, confirmar gatilhos e consumidores ativos e janela de corte; rollback deve preservar leitura de propriedade e credencial nova. Não reproduzir IDs operacionais, tokens ou fontes privadas no GitHub. Nenhuma alteração em GAS ou deploy realizada.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
