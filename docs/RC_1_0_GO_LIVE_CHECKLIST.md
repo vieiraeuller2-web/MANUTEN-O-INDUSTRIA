@@ -150,6 +150,10 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Usuário executou novamente `testar_hotfix.mjs` comparando stage V3 com `KRON-GAS-PRE-CUTOVER-20261201-125318`: **14/14 testes offline aprovados**, apenas `Código.js` modificado, demais scripts e manifesto idênticos. Teste de falha de processamento documenta risco remanescente de avanço do offset. Não houve teste real de API.
 - [ ] Próximo passo: corte controlado do token comprometido no BotFather, com configuração privada de `TELEGRAM_BOT_TOKEN`, aplicação mínima no HEAD e conferência de execuções/polling/alertas. Não alterar ou limpar offset/deduplicação, não restaurar token comprometido. Se execução falhar, conter o fluxo e corrigir mantendo nova credencial. V53 versionada não é atualizada automaticamente ao salvar HEAD; revisar consumidores e promover somente mediante autorização específica. Nenhuma publicação ou alteração de propriedades efetuada pelo assistente.
 
+### Bloqueio na interface de Script Properties — 01/12/2026
+
+- [ ] Usuário relata que as opções de editar/adicionar propriedades não aparecem na interface. Google documenta limite de 50 propriedades para inclusão manual; causa ainda não confirmada neste projeto. Diagnosticar quantidade e presença das chaves sem registrar valores; não excluir propriedades para liberar espaço. Confirmar se revogação já ocorreu e preparar entrada privada da nova credencial sem inserir segredo no código ou logs. Nenhuma alteração de GAS efetuada pelo assistente nesta etapa.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
