@@ -121,6 +121,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Identificado segundo consumidor `TelegramProximasPreventivas.js` (referências TOKEN nas linhas 8, 757, 764, 765, 767; API/envio nas linhas 472/474), idêntico no HEAD e no V3. Nenhum literal foi detectado nesse arquivo pela expressão utilizada; isso não prova que use a mesma propriedade ou o mesmo bot.
 - [ ] Conferir resolução da credencial dos avisos de preventivas, inclusive propriedades alternativas e fallback; identificar consumidores de v9/v11/v53 e externos antes do corte. Não revogar sem plano funcional com novo token e não reativar credencial comprometida. Nenhuma mudança em GAS, propriedades, acionadores ou produção.
 
+### Propriedades dos alertas de preventivas — 01/12/2026 (SOMENTE LEITURA)
+
+- [x] Inspeção local identificou consulta literal a `TELEGRAM_TOKEN` em `TelegramProximasPreventivas.js`, função `pmTgPrev_obterToken_`, e propriedade `TELEGRAM_ALERT_CHAT_IDS`. Hotfix V3 usa `TELEGRAM_BOT_TOKEN` em `Código.js`; nomes distintos não demonstram bots distintos nem igualdade dos valores.
+- [ ] Conferir implementação do resolvedor `pmTgPrev_obterToken_` e inicialização/fallback de token, sem expor valores. Verificar presença das duas propriedades no projeto, identificar se alertas e polling utilizam o mesmo bot e preparar configuração compatível. Se houver fallback para global ou dependência em deployments versionados, revisar antes do corte. Não executar funções de configurar, testar envio, instalar trigger ou limpar controle.
+- [ ] Credencial exposta continua exigindo contenção urgente; não restaurar token revogado no rollback. Nenhuma alteração produtiva ou envio real realizado nesta etapa.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
