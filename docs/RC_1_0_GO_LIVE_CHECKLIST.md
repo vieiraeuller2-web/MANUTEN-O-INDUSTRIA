@@ -115,6 +115,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Inventariar referências ao token e chamadas Telegram em todos os scripts HEAD e V3, além de consumidores externos e deployments versionados. Não imprimir valores de credenciais nem enviar fontes privadas ao GitHub. Confirmar impacto antes da revogação.
 - [ ] Preparar rollback funcional com token novo, preservar offset e definir janela autorizada; backup do código não equivale a backup de propriedades/planilhas nem comprova rollback operacional. Nenhuma mudança produtiva feita nesta etapa.
 
+### Inventário inicial de consumidores Telegram — 01/12/2026 (SOMENTE LEITURA)
+
+- [x] Varredura local de HEAD e Hotfix V3 por nomes/linhas, sem imprimir segredos: `Código.js` tem literal de token no HEAD (linha 7), ausente no V3; V3 referencia `TELEGRAM_BOT_TOKEN`. Polling, envio, webhook e offset continuam referenciados.
+- [x] Identificado segundo consumidor `TelegramProximasPreventivas.js` (referências TOKEN nas linhas 8, 757, 764, 765, 767; API/envio nas linhas 472/474), idêntico no HEAD e no V3. Nenhum literal foi detectado nesse arquivo pela expressão utilizada; isso não prova que use a mesma propriedade ou o mesmo bot.
+- [ ] Conferir resolução da credencial dos avisos de preventivas, inclusive propriedades alternativas e fallback; identificar consumidores de v9/v11/v53 e externos antes do corte. Não revogar sem plano funcional com novo token e não reativar credencial comprometida. Nenhuma mudança em GAS, propriedades, acionadores ou produção.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
