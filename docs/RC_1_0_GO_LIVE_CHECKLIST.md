@@ -154,6 +154,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 
 - [ ] Usuário relata que as opções de editar/adicionar propriedades não aparecem na interface. Google documenta limite de 50 propriedades para inclusão manual; causa ainda não confirmada neste projeto. Diagnosticar quantidade e presença das chaves sem registrar valores; não excluir propriedades para liberar espaço. Confirmar se revogação já ocorreu e preparar entrada privada da nova credencial sem inserir segredo no código ou logs. Nenhuma alteração de GAS efetuada pelo assistente nesta etapa.
 
+### Diagnóstico real de Script Properties — 01/12/2026
+
+- [x] Execução manual de `KRON_diagnosticarPropriedadesTelegram` concluída às 15:16:50: 105 chaves; `TELEGRAM_TOKEN` e `TELEGRAM_BOT_TOKEN` ausentes; `TELEGRAM_ALERT_CHAT_IDS` e `LAST_TELEGRAM_UPDATE_ID` presentes. Corrige a observação anterior baseada no painel limitado. Nenhum valor lido no relatório ou compartilhado. Google documenta limite de 50 propriedades para inclusão manual; usar PropertiesService sem remover chaves.
+- [ ] Diagnosticar se projeto é vinculado a planilha e se interface privada está disponível antes de inserir nova credencial; caso contrário preparar método privado apropriado. Não colocar token no fonte, logs, Drive ou GitHub; não criar endpoint público. Estado da revogação ainda não informado. Preservar offset e destinatários. Arquivo temporário de diagnóstico foi adicionado ao HEAD pelo usuário, sem publicação versionada.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
