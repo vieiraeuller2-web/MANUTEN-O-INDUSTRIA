@@ -109,6 +109,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Após preflight e autorização explícita de janela: coordenar troca do token via BotFather, configurar `TELEGRAM_BOT_TOKEN` de modo privado, aplicar hotfix mínimo compatível e validar polling e alertas, sem gravações de teste na base operacional. Não confundir alteração de HEAD com atualização de deployments versionados.
 - [ ] Somente após contenção da credencial exposta, avançar para correção de offset/idempotência e demais gates de segurança. Manter Enforcement OFF; sem publicar Stage V1/V2.
 
+### Backup pré-corte Telegram — 01/12/2026 (SEM PUBLICAÇÃO)
+
+- [x] Usuário exportou HEAD atualizado para pasta privada `KRON-GAS-PRE-CUTOVER-20261201-125318`; 103 arquivos clonados. Comparação SHA-256 por caminho com V53: 103/103, nenhuma diferença. Implantacoes listadas: HEAD, v11, v9 e v53, mesmos IDs registrados anteriormente.
+- [ ] Inventariar referências ao token e chamadas Telegram em todos os scripts HEAD e V3, além de consumidores externos e deployments versionados. Não imprimir valores de credenciais nem enviar fontes privadas ao GitHub. Confirmar impacto antes da revogação.
+- [ ] Preparar rollback funcional com token novo, preservar offset e definir janela autorizada; backup do código não equivale a backup de propriedades/planilhas nem comprova rollback operacional. Nenhuma mudança produtiva feita nesta etapa.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
