@@ -187,6 +187,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Confirmar explicitamente que o token antigo foi revogado, que `Código.gs` V3 foi salvo no HEAD e que configurador e rota temporários foram removidos. Verificar execuções automáticas de `processarTelegramPolling` posteriores ao corte, confirmar identidade do bot esperado e reconciliar próximo lançamento legítimo de lubrificação com a planilha, sem lançar dados fictícios nem repetir mensagens sem verificar gravação.
 - [ ] Validar alertas preventivos em contexto autorizado, revisar V53 versionada e consumidores legados. Risco de avanço do offset após falha permanece; corrigir em etapa isolada posterior. Não ativar Enforcement, não publicar Vercel nem modificar deployments sem autorização. Rollback funcional ainda não comprovado.
 
+### Checkpoint Jarvis Brain e retomada acelerada — 02/12/2026
+
+- [x] Memória Markdown `KRON_MEMORIA_CONTINUIDADE_2026-12-02.md` salva e verificada no Drive, pasta privada `JARVIS/JARVIS_BRAIN/10_PROJECTS/CONTROLE_MANUTENCAO_INDUSTRIAL/SESSIONS`, preservando histórico. Inclui estado, evidências, comandos e pendências, sem credenciais.
+- [ ] Usuário marcou as três confirmações operacionais no checklist da conversa (revogação, V3 e remoção do configurador); tratar como declaração, não verificação independente. Conferir HEAD exportado contra V3, ausência da rota/helper, execuções automáticas e próximo lançamento legítimo. Em paralelo, atualizar/testar branch local após checar árvore limpa; não publicar sem gates P0 e rollback. Nova missão de integração ainda sem escopo, manter separada da RC.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
