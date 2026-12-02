@@ -164,6 +164,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Usuário executou `KRON_verificarInterfaceSegura`: resultado `INTERFACE VINCULADA INDISPONIVEL`. Não prova que projeto seja independente, apenas indisponibilidade de UI nesse contexto.
 - [ ] Alternativa proposta: configurador temporário no HEAD, exclusivamente no teste `/dev` restrito a editores, com desafio de uso único em cache, validação e gravação apenas de `TELEGRAM_BOT_TOKEN`, sem token no código, URL ou logs; não criar deployment público nem alterar versões existentes. Remover helper e rota temporária após configuração. Verificar antes da revogação. Nenhum configurador publicado ou testado nesta etapa; estado da revogação ainda desconhecido.
 
+### Configurador temporário Telegram preparado — 02/12/2026
+
+- [x] Captura do usuário confirma implantação de teste HEAD existente. Não criar nova implantação pública. Configurador privado `KRONConfiguradorTelegram.gs` preparado fora do repo: desafio temporário de 10 min em cache, lock, preflight sem gravação, gravação apenas de `TELEGRAM_BOT_TOKEN` se ausente, verificação de leitura, respostas genéricas e remoção do desafio após uso. Sem credencial no fonte ou URL.
+- [x] Sintaxe e cenários offline com mocks verificados (acesso inválido, dry-run, formato inválido, lock, gravação, preservação de offset/destinatários, replay e logs). Não equivale a teste no GAS real. Integrar apenas uma rota exata temporária no doGet HEAD, usar exclusivamente /dev restrito a editores; remover rota/helper antes de qualquer publicação. Não executar funções operacionais para teste.
+- [ ] Usuário deve conferir acesso privado e preflight antes de revogar; estado da revogação ainda não confirmado. Se token já revogado, priorizar recuperação; não restaurar credencial comprometida. Após salvar a propriedade, aplicar V3 com verificação de drift, retirar configurador e conferir execução real; não modificar deployment V53 sem autorização específica. Nenhuma alteração no GAS feita pelo assistente.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
