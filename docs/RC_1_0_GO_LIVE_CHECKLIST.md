@@ -170,6 +170,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Sintaxe e cenários offline com mocks verificados (acesso inválido, dry-run, formato inválido, lock, gravação, preservação de offset/destinatários, replay e logs). Não equivale a teste no GAS real. Integrar apenas uma rota exata temporária no doGet HEAD, usar exclusivamente /dev restrito a editores; remover rota/helper antes de qualquer publicação. Não executar funções operacionais para teste.
 - [ ] Usuário deve conferir acesso privado e preflight antes de revogar; estado da revogação ainda não confirmado. Se token já revogado, priorizar recuperação; não restaurar credencial comprometida. Após salvar a propriedade, aplicar V3 com verificação de drift, retirar configurador e conferir execução real; não modificar deployment V53 sem autorização específica. Nenhuma alteração no GAS feita pelo assistente.
 
+### Integração proposta do configurador privado — 02/12/2026
+
+- [x] Revisado `doGet` fornecido pelo usuário e helper temporário. Instruída rota exclusiva `kron-config-telegram` por `e.pathInfo`, antes das rotas públicas, com verificação fail-closed da URL de desenvolvimento via `ScriptApp.getService().getUrl()`; mesma verificação proposta para a função RPC de gravação. Documentação Google confirma URL de desenvolvimento para execução web em modo dev; comportamento da RPC ainda precisa de preflight real. Não publicar helper em qualquer deployment versionado.
+- [ ] Usuário deve inserir rota e guarda, abrir exclusivamente `/dev/kron-config-telegram`, executar gerador de desafio no editor e verificar acesso sem gravar. Não enviar desafio ou token ao chat. Após preflight, coordenar revogação (estado ainda não informado), configuração e V3; retirar rota/helper antes de publicação. Nenhuma alteração no GAS realizada pelo assistente nesta etapa.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
