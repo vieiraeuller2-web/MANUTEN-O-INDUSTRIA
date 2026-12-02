@@ -181,6 +181,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Aplicar `Código.js` do hotfix V3 no HEAD, após conferir ausência de alterações concorrentes além da rota temporária; remover rota e helper de configuração, preservar demais scripts/propriedades/offset. Executar diagnóstico read-only de `getMe` e `getWebhookInfo` com logs sanitizados (sem URL, token, IDs ou mensagens), conferir polling e validar lançamentos reais autorizados sem criar registros fictícios na base operacional. Confirmar revogação antiga pelo usuário.
 - [ ] V53 permanece versionada separadamente; não atualizar deployments sem autorização específica. Corrigir offset/idempotência depois e avaliar outros caminhos de envio/logs. Rollback funcional não comprovado; nunca restaurar token revogado. Sem alteração de GAS pelo assistente.
 
+### Validação real da credencial Telegram — 02/12/2026, 14h
+
+- [x] Captura do usuário confirma execução de diagnóstico concluída entre 14:00:00 e 14:00:02: `getMe` autorizado, webhook inativo, propriedades de offset e destinatários presentes. Nenhum valor secreto registrado na evidência. Diagnóstico somente de leitura; presença das propriedades não comprova igualdade dos valores anteriores.
+- [ ] Confirmar explicitamente que o token antigo foi revogado, que `Código.gs` V3 foi salvo no HEAD e que configurador e rota temporários foram removidos. Verificar execuções automáticas de `processarTelegramPolling` posteriores ao corte, confirmar identidade do bot esperado e reconciliar próximo lançamento legítimo de lubrificação com a planilha, sem lançar dados fictícios nem repetir mensagens sem verificar gravação.
+- [ ] Validar alertas preventivos em contexto autorizado, revisar V53 versionada e consumidores legados. Risco de avanço do offset após falha permanece; corrigir em etapa isolada posterior. Não ativar Enforcement, não publicar Vercel nem modificar deployments sem autorização. Rollback funcional ainda não comprovado.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
