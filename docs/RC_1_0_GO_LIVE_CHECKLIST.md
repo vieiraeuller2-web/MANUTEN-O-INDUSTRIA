@@ -159,6 +159,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Execução manual de `KRON_diagnosticarPropriedadesTelegram` concluída às 15:16:50: 105 chaves; `TELEGRAM_TOKEN` e `TELEGRAM_BOT_TOKEN` ausentes; `TELEGRAM_ALERT_CHAT_IDS` e `LAST_TELEGRAM_UPDATE_ID` presentes. Corrige a observação anterior baseada no painel limitado. Nenhum valor lido no relatório ou compartilhado. Google documenta limite de 50 propriedades para inclusão manual; usar PropertiesService sem remover chaves.
 - [ ] Diagnosticar se projeto é vinculado a planilha e se interface privada está disponível antes de inserir nova credencial; caso contrário preparar método privado apropriado. Não colocar token no fonte, logs, Drive ou GitHub; não criar endpoint público. Estado da revogação ainda não informado. Preservar offset e destinatários. Arquivo temporário de diagnóstico foi adicionado ao HEAD pelo usuário, sem publicação versionada.
 
+### Interface privada para configuração Telegram — 02/12/2026
+
+- [x] Usuário executou `KRON_verificarInterfaceSegura`: resultado `INTERFACE VINCULADA INDISPONIVEL`. Não prova que projeto seja independente, apenas indisponibilidade de UI nesse contexto.
+- [ ] Alternativa proposta: configurador temporário no HEAD, exclusivamente no teste `/dev` restrito a editores, com desafio de uso único em cache, validação e gravação apenas de `TELEGRAM_BOT_TOKEN`, sem token no código, URL ou logs; não criar deployment público nem alterar versões existentes. Remover helper e rota temporária após configuração. Verificar antes da revogação. Nenhum configurador publicado ou testado nesta etapa; estado da revogação ainda desconhecido.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
