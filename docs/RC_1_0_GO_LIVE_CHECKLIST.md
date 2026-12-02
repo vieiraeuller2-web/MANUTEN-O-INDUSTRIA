@@ -204,6 +204,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Árvore completa do deployment (335 arquivos) inclui logo e vídeo em public e dist. Assets locais ainda não rastreados no Git; metadado SHA não identifica sozinho o conteúdo integral de um deploy CLI com arquivos locais. Não confundir presença dos arquivos com teste de renderização.
 - [ ] Homologação do novo Preview com usuário autorizado (login, consultas, QR, logout, negações); testes de gravação apenas em ambiente de teste autorizado. Verificar GAS HEAD, V53, AUTH62, polling/alertas, offset/idempotência e rollback antes de produção. Não ativar Enforcement 6.3B nem promover sem gates. Produção não foi alterada pelo comando de Preview.
 
+### Homologação do Preview — suspeita de KPI operacional desatualizado (02/12/2026)
+
+- [x] Usuário informou que interface está OK, mas apontou MTBF e intervalos invariáveis. Captura atual: 11778 OS, 2586 falhas confirmadas, 3971,3 h parada, 1,5 h MTTR, 499,7 h MTBF, 2464 intervalos. Memória privada `KPI_HISTORY.md` (24/09) registra snapshot 23/09: 10589 OS, 2586 falhas, 3971,2509 h parada, 1,5406 h MTTR, 499,7499 h MTBF, 2464 intervalos. Coincidência de KPIs de falha apesar de +1189 OS, condicionada a filtros equivalentes. Forte suspeita de camada de eventos desatualizada; não comprova fórmula errada nem que novas OS sejam elegíveis.
+- [x] Revisão de DashboardExecutivo.tsx, use-kpi.ts e kpi-api.ts: cartão consome `kpi_operacional_resumo`, sem recálculo React; staleTime 60 s, refresh manual. Contrato prevê MTBF calendário entre fim de falha confirmada e início da próxima no mesmo ativo. Automação histórica: BD → detecção/fila → KPI_EVENTOS_OS → KPI_EVENTOS → KPI_PARADAS → API.
+- [ ] Bloqueio de homologação do KPI: comparar filtros recentes, datas e contagens das fontes, execução e logs do ciclo Fase 4.9A; conferir ingestão de corretivas confirmadas, fila, deduplicação e versão API; não reconstruir/reprocessar em produção sem backup e autorização. Nenhuma alteração funcional realizada. Não promover para produção nem mudar fórmula no React.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
