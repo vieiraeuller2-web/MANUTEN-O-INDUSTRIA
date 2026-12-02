@@ -198,6 +198,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Comparação remota anterior mostrou 30 commits de avanço sobre f5d685e, sem divergência, apenas proxy, teste e checklist modificados. Log de testes não inclui SHA final, pull ou confirmação de backup dos assets locais; confirmar antes do Preview. Preservar public/kron-logo.png e public/kron-maintenance.mp4 não rastreados.
 - [ ] Gerar Preview exclusivamente (projeto Vercel manutencao-industria), confirmar SHA, assets, proteção e READY; smoke tests autorizados sem mutações fictícias. Gates P0 GAS/AUTH62, offset, rollback e configuração Production permanecem pendentes. Não promover para produção.
 
+### Novo Preview RC — 02/12/2026
+
+- [x] Usuário executou `npx vercel deploy` (CLI 68.2.0); Ready em 35 s. Conector Vercel confirmou `dpl_ARNgiXbZsB3tVaGsMNptPsd52x3y`, Preview (target null), READY, SHA de metadados `71e00fc1ff1524264c8e5aada93b9376cdec6819`, branch `feat/tecnico-mobile-equipe`. URL: https://manutencao-industria-dv5gn25mz-vieiraeuller2-8287s-projects.vercel.app . Proteção Vercel Authentication reportada pelo CLI.
+- [x] Árvore completa do deployment (335 arquivos) inclui logo e vídeo em public e dist. Assets locais ainda não rastreados no Git; metadado SHA não identifica sozinho o conteúdo integral de um deploy CLI com arquivos locais. Não confundir presença dos arquivos com teste de renderização.
+- [ ] Homologação do novo Preview com usuário autorizado (login, consultas, QR, logout, negações); testes de gravação apenas em ambiente de teste autorizado. Verificar GAS HEAD, V53, AUTH62, polling/alertas, offset/idempotência e rollback antes de produção. Não ativar Enforcement 6.3B nem promover sem gates. Produção não foi alterada pelo comando de Preview.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
