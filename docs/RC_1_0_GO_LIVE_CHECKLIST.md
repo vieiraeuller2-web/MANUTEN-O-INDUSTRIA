@@ -192,6 +192,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Memória Markdown `KRON_MEMORIA_CONTINUIDADE_2026-12-02.md` salva e verificada no Drive, pasta privada `JARVIS/JARVIS_BRAIN/10_PROJECTS/CONTROLE_MANUTENCAO_INDUSTRIAL/SESSIONS`, preservando histórico. Inclui estado, evidências, comandos e pendências, sem credenciais.
 - [ ] Usuário marcou as três confirmações operacionais no checklist da conversa (revogação, V3 e remoção do configurador); tratar como declaração, não verificação independente. Conferir HEAD exportado contra V3, ausência da rota/helper, execuções automáticas e próximo lançamento legítimo. Em paralelo, atualizar/testar branch local após checar árvore limpa; não publicar sem gates P0 e rollback. Nova missão de integração ainda sem escopo, manter separada da RC.
 
+### Revalidação local da RC — 02/12/2026
+
+- [x] Log local: 166/166 testes em 34/34 arquivos (46,82 s), suite auth62-revogacao-integracao com 7 testes; TypeScript sem erros; Vite 5.4.19 build concluído, 3032 módulos, 29,52 s. Avisos Browserslist, React Router e dimensões de gráficos nos testes não bloquearam a compilação. Não confundir tempo de build com benchmark de navegação.
+- [x] Comparação remota anterior mostrou 30 commits de avanço sobre f5d685e, sem divergência, apenas proxy, teste e checklist modificados. Log de testes não inclui SHA final, pull ou confirmação de backup dos assets locais; confirmar antes do Preview. Preservar public/kron-logo.png e public/kron-maintenance.mp4 não rastreados.
+- [ ] Gerar Preview exclusivamente (projeto Vercel manutencao-industria), confirmar SHA, assets, proteção e READY; smoke tests autorizados sem mutações fictícias. Gates P0 GAS/AUTH62, offset, rollback e configuração Production permanecem pendentes. Não promover para produção.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
