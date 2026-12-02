@@ -175,6 +175,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Revisado `doGet` fornecido pelo usuário e helper temporário. Instruída rota exclusiva `kron-config-telegram` por `e.pathInfo`, antes das rotas públicas, com verificação fail-closed da URL de desenvolvimento via `ScriptApp.getService().getUrl()`; mesma verificação proposta para a função RPC de gravação. Documentação Google confirma URL de desenvolvimento para execução web em modo dev; comportamento da RPC ainda precisa de preflight real. Não publicar helper em qualquer deployment versionado.
 - [ ] Usuário deve inserir rota e guarda, abrir exclusivamente `/dev/kron-config-telegram`, executar gerador de desafio no editor e verificar acesso sem gravar. Não enviar desafio ou token ao chat. Após preflight, coordenar revogação (estado ainda não informado), configuração e V3; retirar rota/helper antes de publicação. Nenhuma alteração no GAS realizada pelo assistente nesta etapa.
 
+### Credencial Telegram cadastrada — 02/12/2026
+
+- [x] Captura enviada pelo usuário mostra `TOKEN SALVO E LEITURA CONFIRMADA.` no configurador temporário. Evidência de gravação/leitura reportada pelo configurador; não comprova validade do token na API ou revogação da credencial antiga. Nenhuma credencial foi compartilhada nesta captura.
+- [ ] Aplicar `Código.js` do hotfix V3 no HEAD, após conferir ausência de alterações concorrentes além da rota temporária; remover rota e helper de configuração, preservar demais scripts/propriedades/offset. Executar diagnóstico read-only de `getMe` e `getWebhookInfo` com logs sanitizados (sem URL, token, IDs ou mensagens), conferir polling e validar lançamentos reais autorizados sem criar registros fictícios na base operacional. Confirmar revogação antiga pelo usuário.
+- [ ] V53 permanece versionada separadamente; não atualizar deployments sem autorização específica. Corrigir offset/idempotência depois e avaliar outros caminhos de envio/logs. Rollback funcional não comprovado; nunca restaurar token revogado. Sem alteração de GAS pelo assistente.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
