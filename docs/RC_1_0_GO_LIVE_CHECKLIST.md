@@ -210,6 +210,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Revisão de DashboardExecutivo.tsx, use-kpi.ts e kpi-api.ts: cartão consome `kpi_operacional_resumo`, sem recálculo React; staleTime 60 s, refresh manual. Contrato prevê MTBF calendário entre fim de falha confirmada e início da próxima no mesmo ativo. Automação histórica: BD → detecção/fila → KPI_EVENTOS_OS → KPI_EVENTOS → KPI_PARADAS → API.
 - [ ] Bloqueio de homologação do KPI: comparar filtros recentes, datas e contagens das fontes, execução e logs do ciclo Fase 4.9A; conferir ingestão de corretivas confirmadas, fila, deduplicação e versão API; não reconstruir/reprocessar em produção sem backup e autorização. Nenhuma alteração funcional realizada. Não promover para produção nem mudar fórmula no React.
 
+### Investigação do consumidor automático KPI 4.9A — 03/12/2026
+
+- [x] Usuário forneceu o orquestrador `kpi49AExecutarCiclo_` e entrada do trigger. Análise estática: verifica versões APPEND_ONLY_V1_1 e REPLACE_MERGE_V1, bloqueia transação aberta antes de recuperar ingestão, chama 4.7.1, valida/cria lote, roteia append ou replace/merge, valida commit. Retorna estados internos via `kpi49AFinalizar_`; conclusão do trigger não comprova atualização. `SEM_TRABALHO` pode significar ausência de pendências detectadas, não necessariamente ausência de OS novas.
+- [ ] Identificar últimos estados internos e contagens nas camadas KPI mediante leitura somente; depois revisar `kpi49AFinalizar_` / `kpi49ALog_` se necessário, e rotina de ingestão conforme evidência. Não executar ciclo manual, reset, reconstrução, remoção de transação ou alteração de fórmula. Causa ainda não confirmada. Nenhum código GAS ou dado operacional modificado nesta etapa.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
