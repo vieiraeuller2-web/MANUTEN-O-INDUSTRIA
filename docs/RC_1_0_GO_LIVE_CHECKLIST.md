@@ -231,6 +231,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Diagnóstico somente leitura: 75 ciclos bloqueados, 1 lote distinto, último FIM 03/12 07:02:43, validacao.success=false, lote_apto_48b=false, exatamente 1 erro. Campos incluem concorrencia, verificacoes, snapshot_alterado_exemplos e plano_commit_snapshot. JSON íntegro na última linha. Causa específica ainda não lida; não inferir conflito de snapshot apenas pelo nome dos campos.
 - [ ] Ler mensagem do erro e resumo de verificações/concorrência do último FIM, sem divulgar IDs, dados de OS ou credenciais. Revisar a função `kpiFase48A4ValidarUltimoLote20260914` conforme a regra identificada; preparar recuperação com backup e testes antes de qualquer escrita. Não excluir lote, limpar fila, alterar checkpoint, desativar gate ou reconstruir histórico. Produção permanece bloqueada.
 
+### Causa imediata do bloqueio KPI identificada — 03/12/2026 12h16
+
+- [x] Último FIM (12:02:43): 75/75 bloqueios na amostra, um lote distinto, erro único de classificação por ID_OS da fila não encontrado na BD. Não reproduzir identificadores operacionais no GitHub. Concorrência: novos itens não bloqueiam lote, 1302 itens para próximo lote, zero exemplos de snapshot alterado, verificacoes vazio. A causa imediata é a falha de resolução do ID na classificação; exclusão, alteração de ID e defeito de lookup ainda são hipóteses.
+- [ ] Conferir ID exato/normalizado na BD, vínculos nas camadas derivadas e cabeçalhos das abas de fila/lote/snapshot/transação; revisar lookup e mecanismos existentes de cancelamento/reabertura segura. Se ausência confirmada, distinguir exclusão legítima de perda de dado; não recriar OS fictícia, não apagar fila ou manifesto, não burlar validações. Recuperar apenas com backup, trilha auditável, testes e autorização. 1302 itens não equivalem a falhas confirmadas. Produção e Enforcement permanecem inalterados.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
