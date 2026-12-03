@@ -236,6 +236,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Último FIM (12:02:43): 75/75 bloqueios na amostra, um lote distinto, erro único de classificação por ID_OS da fila não encontrado na BD. Não reproduzir identificadores operacionais no GitHub. Concorrência: novos itens não bloqueiam lote, 1302 itens para próximo lote, zero exemplos de snapshot alterado, verificacoes vazio. A causa imediata é a falha de resolução do ID na classificação; exclusão, alteração de ID e defeito de lookup ainda são hipóteses.
 - [ ] Conferir ID exato/normalizado na BD, vínculos nas camadas derivadas e cabeçalhos das abas de fila/lote/snapshot/transação; revisar lookup e mecanismos existentes de cancelamento/reabertura segura. Se ausência confirmada, distinguir exclusão legítima de perda de dado; não recriar OS fictícia, não apagar fila ou manifesto, não burlar validações. Recuperar apenas com backup, trilha auditável, testes e autorização. 1302 itens não equivalem a falhas confirmadas. Produção e Enforcement permanecem inalterados.
 
+### Auditoria de referência órfã KPI — 03/12/2026 12h23
+
+- [x] Busca read-only: nenhuma referência exata/parcial na BD (11778 registros), KPI_EVENTOS (2851), KPI_EVENTOS_OS (3226), KPI_PARADAS (2788), checkpoint (10473) ou camadas HH/custo; uma referência exata em KPI_FILA_INCREMENTAL (1681 registros) e KPI_LOTE_ITENS (377). Cabeçalho ID_OS não localizado na BD; ausência normalizada na coluna real não comprovada. Não inferir exclusão definitiva.
+- [x] Inventário: 14 lotes, 13 transações, KPI_REPAROS_INCREMENTAIS com 1 registro. Estruturas de fila, lote, itens, transação e checkpoint identificadas. Não assumir que a rotina de reparo seja adequada ao caso. Próximo passo: ler estados e tipo dos registros correspondentes, cabeçalhos BD/reparos, identificar mecanismo existente de reparo/cancelamento e lookup no backup privado GAS. Sem divulgar IDs reais, payload ou credenciais no GitHub.
+- [ ] Antes de escrita: confirmar ausência pela coluna correta e motivo da ausência; revisar mecanismos de reparo e concorrência, backup consistente e plano de rollback; preservar snapshot, fila e histórico. Não executar reparos, resetar checkpoint, excluir linhas nem publicar produção nesta etapa.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
