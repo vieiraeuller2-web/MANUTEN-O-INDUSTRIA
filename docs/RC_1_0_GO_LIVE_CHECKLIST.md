@@ -220,6 +220,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Usuário forneceu `kpi49ALog_` e `kpi49AFinalizar_`. Log interno usa `KPI49A_CONFIG.ABA_LOG`, nove colunas (data, ciclo, etapa, sucesso, status, lote, transação, detalhe JSON e versão); etapa FIM e retorno normal inclusive com success=false. Logo status Concluído da plataforma não comprova sucesso de negócio.
 - [ ] Diagnóstico read-only `KRON_diagnosticarAtualizacaoKPI` proposto: contagens aproximadas por última linha menos cabeçalho de BD e camadas derivadas, últimos 300 registros de log, distribuição dos estados FIM e últimos 15 ciclos sem expor identificadores nem JSON de detalhes. Aguardar evidência de execução para decidir investigação de fila/transação/versões/validação. Não executar consumidor manual, alterar gates, resetar fila ou reconstruir KPIs. Nenhuma alteração funcional realizada pelo assistente. Checkpoint Drive posterior à identificação da causa ainda pendente.
 
+### Bloqueio operacional KPI 4.9A comprovado — 03/12/2026 07h52
+
+- [x] Diagnóstico read-only do usuário: BD 11778, KPI_EVENTOS_OS 3226, KPI_EVENTOS 2851, KPI_PARADAS 2788, KPI_MAO_OBRA_OS 11778, KPI_MAO_OBRA_DIA 11938, KPI_CUSTO_EVENTOS 449. As três bases de eventos/paradas coincidem com snapshot de 23/09; HH/custo apresentam evolução. Contagens por última linha menos cabeçalho, não auditoria de conteúdo.
+- [x] Aba KPI_LOG_AUTOMACAO_INCREMENTAL: 75/75 registros FIM na amostra de 300 registros retornam BLOQUEADO_VALIDACAO_LOTE. Últimos 15 ciclos aproximadamente horários, 02/12 17:02:46 a 03/12 07:02:43, success FALSE, lote presente, transação ausente no log. Bloqueio ocorre após recuperação de ingestão e antes de roteamento/commit, na condição validacao.lote_apto_48b !== true ou retorno ausente de kpiFase48A4ValidarUltimoLote20260914. Ainda não sabemos qual regra específica falha ou se o lote é o mesmo.
+- [ ] Próximo passo: ler JSON detalhe.validacao do último FIM bloqueado (somente leitura, ocultar dados operacionais/IDs/credenciais), comparar lote com ciclos anteriores, revisar função de validação e regras específicas. Não desabilitar gate, limpar fila, fechar lote/tx manualmente, reconstruir KPI ou executar consumidor antes de diagnóstico e backup. Homologação operacional KPI bloqueada; manter produção e Enforcement inalterados.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
