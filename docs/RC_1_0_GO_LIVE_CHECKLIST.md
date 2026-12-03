@@ -226,6 +226,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Aba KPI_LOG_AUTOMACAO_INCREMENTAL: 75/75 registros FIM na amostra de 300 registros retornam BLOQUEADO_VALIDACAO_LOTE. Últimos 15 ciclos aproximadamente horários, 02/12 17:02:46 a 03/12 07:02:43, success FALSE, lote presente, transação ausente no log. Bloqueio ocorre após recuperação de ingestão e antes de roteamento/commit, na condição validacao.lote_apto_48b !== true ou retorno ausente de kpiFase48A4ValidarUltimoLote20260914. Ainda não sabemos qual regra específica falha ou se o lote é o mesmo.
 - [ ] Próximo passo: ler JSON detalhe.validacao do último FIM bloqueado (somente leitura, ocultar dados operacionais/IDs/credenciais), comparar lote com ciclos anteriores, revisar função de validação e regras específicas. Não desabilitar gate, limpar fila, fechar lote/tx manualmente, reconstruir KPI ou executar consumidor antes de diagnóstico e backup. Homologação operacional KPI bloqueada; manter produção e Enforcement inalterados.
 
+### Lote único bloqueando KPI 4.9A — 03/12/2026 07h57
+
+- [x] Diagnóstico somente leitura: 75 ciclos bloqueados, 1 lote distinto, último FIM 03/12 07:02:43, validacao.success=false, lote_apto_48b=false, exatamente 1 erro. Campos incluem concorrencia, verificacoes, snapshot_alterado_exemplos e plano_commit_snapshot. JSON íntegro na última linha. Causa específica ainda não lida; não inferir conflito de snapshot apenas pelo nome dos campos.
+- [ ] Ler mensagem do erro e resumo de verificações/concorrência do último FIM, sem divulgar IDs, dados de OS ou credenciais. Revisar a função `kpiFase48A4ValidarUltimoLote20260914` conforme a regra identificada; preparar recuperação com backup e testes antes de qualquer escrita. Não excluir lote, limpar fila, alterar checkpoint, desativar gate ou reconstruir histórico. Produção permanece bloqueada.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
