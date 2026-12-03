@@ -215,6 +215,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Usuário forneceu o orquestrador `kpi49AExecutarCiclo_` e entrada do trigger. Análise estática: verifica versões APPEND_ONLY_V1_1 e REPLACE_MERGE_V1, bloqueia transação aberta antes de recuperar ingestão, chama 4.7.1, valida/cria lote, roteia append ou replace/merge, valida commit. Retorna estados internos via `kpi49AFinalizar_`; conclusão do trigger não comprova atualização. `SEM_TRABALHO` pode significar ausência de pendências detectadas, não necessariamente ausência de OS novas.
 - [ ] Identificar últimos estados internos e contagens nas camadas KPI mediante leitura somente; depois revisar `kpi49AFinalizar_` / `kpi49ALog_` se necessário, e rotina de ingestão conforme evidência. Não executar ciclo manual, reset, reconstrução, remoção de transação ou alteração de fórmula. Causa ainda não confirmada. Nenhum código GAS ou dado operacional modificado nesta etapa.
 
+### Diagnóstico do log KPI 4.9A — 03/12/2026
+
+- [x] Usuário forneceu `kpi49ALog_` e `kpi49AFinalizar_`. Log interno usa `KPI49A_CONFIG.ABA_LOG`, nove colunas (data, ciclo, etapa, sucesso, status, lote, transação, detalhe JSON e versão); etapa FIM e retorno normal inclusive com success=false. Logo status Concluído da plataforma não comprova sucesso de negócio.
+- [ ] Diagnóstico read-only `KRON_diagnosticarAtualizacaoKPI` proposto: contagens aproximadas por última linha menos cabeçalho de BD e camadas derivadas, últimos 300 registros de log, distribuição dos estados FIM e últimos 15 ciclos sem expor identificadores nem JSON de detalhes. Aguardar evidência de execução para decidir investigação de fila/transação/versões/validação. Não executar consumidor manual, alterar gates, resetar fila ou reconstruir KPIs. Nenhuma alteração funcional realizada pelo assistente. Checkpoint Drive posterior à identificação da causa ainda pendente.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
