@@ -242,6 +242,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Inventário: 14 lotes, 13 transações, KPI_REPAROS_INCREMENTAIS com 1 registro. Estruturas de fila, lote, itens, transação e checkpoint identificadas. Não assumir que a rotina de reparo seja adequada ao caso. Próximo passo: ler estados e tipo dos registros correspondentes, cabeçalhos BD/reparos, identificar mecanismo existente de reparo/cancelamento e lookup no backup privado GAS. Sem divulgar IDs reais, payload ou credenciais no GitHub.
 - [ ] Antes de escrita: confirmar ausência pela coluna correta e motivo da ausência; revisar mecanismos de reparo e concorrência, backup consistente e plano de rollback; preservar snapshot, fila e histórico. Não executar reparos, resetar checkpoint, excluir linhas nem publicar produção nesta etapa.
 
+### Estrutura do lote bloqueado e fila KPI — registro recebido em 04/12/2026
+
+- [x] Diagnóstico read-only: cabeçalho BD `id os` (espaço, não underscore). Fila: 1681 itens, 1312 PENDENTE, 367 CONCLUIDO, 2 INCORPORADO_BASELINE. Referência problemática: NOVA_OS, origem registrarOS_, PENDENTE, zero tentativas. Lote CAPTURADO desde 22/09/2026 09:02:23, 10 itens capturados PENDENTE; outros 1302 itens aguardam próximo lote conforme log anterior. 13 lotes CONCLUIDO, 1 CAPTURADO; 13 transações CONCLUIDA, zero transações vinculadas ao lote bloqueado. Não comprova ausência de toda escrita lateral, mas não há commit registrado para esse lote.
+- [x] Busca local identificou KPIFase0471RecuperacaoFila.js, KPIFase0473BatchShadow.js, KPIFase048A4SnapshotLote.js, KPIFase048B15ReparoPrimeiroCommit.js, KPIFase048BCommitTransacional.js, KPIFase049BWriterReplaceMerge.js. Reparos existentes aparentam estar ligados a transações; não executar sem leitura da implementação.
+- [ ] Próximo gate: cruzar IDs normalizados da BD com toda fila pendente, itens capturados e vínculos operacionais; distinguir ausências e duplicidades, conferir histórico de exclusão/alteração; obter fontes privadas selecionadas para revisar estados, locks, snapshot e protocolo de recuperação. Preparar backup e teste offline antes de mutar. Não criar OS artificial, apagar fila/manifesto, modificar checkpoint ou contornar validação. Produção permanece pendente.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
