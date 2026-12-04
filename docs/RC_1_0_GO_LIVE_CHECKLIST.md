@@ -248,6 +248,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Busca local identificou KPIFase0471RecuperacaoFila.js, KPIFase0473BatchShadow.js, KPIFase048A4SnapshotLote.js, KPIFase048B15ReparoPrimeiroCommit.js, KPIFase048BCommitTransacional.js, KPIFase049BWriterReplaceMerge.js. Reparos existentes aparentam estar ligados a transações; não executar sem leitura da implementação.
 - [ ] Próximo gate: cruzar IDs normalizados da BD com toda fila pendente, itens capturados e vínculos operacionais; distinguir ausências e duplicidades, conferir histórico de exclusão/alteração; obter fontes privadas selecionadas para revisar estados, locks, snapshot e protocolo de recuperação. Preparar backup e teste offline antes de mutar. Não criar OS artificial, apagar fila/manifesto, modificar checkpoint ou contornar validação. Produção permanece pendente.
 
+### Auditoria integral da fila KPI — 04/12/2026 12h53
+
+- [x] Diagnóstico read-only com coluna real `id os` e normalização: BD 11778 linhas, 2930 IDs distintos não vazios; fila 1681, 1312 PENDENTE, 6 referências ausentes na BD, 1306 com correspondência única e zero pendentes com ID duplicado na BD. Lote aberto de 10 itens: 9 com correspondência única, 1 órfão (ordem 2); outras 5 referências órfãs fora do lote. Não inferir que ausência equivale a exclusão legítima nem que as 1306 correspondências são elegíveis para KPI. Discrepância global entre linhas e IDs distintos exige auditoria de vazios/duplicados e metodologia histórica; não preencher IDs automaticamente.
+- [x] Usuário separou os seis módulos 4.7.1, 4.7.3, 4.8A4, 4.8B15, 4.8B e 4.9B em KRON-AUDITORIA-RECUPERACAO-KPI a partir do backup de 01/12. Recebida listagem de nomes/tamanhos, não o conteúdo dos arquivos. Aguardar fontes privadas revisadas quanto a credenciais, conferir compatibilidade com HEAD atual, e analisar recuperação de lote sem transação, quarentena auditável, locks, idempotência e teste offline. Investigar exclusão/alteração de OS e vínculos das seis referências antes de qualquer exclusão lógica. Não apagar registros, recriar OS fictícia, alterar checkpoint ou desativar validação. Nenhuma escrita operacional realizada. Produção bloqueada.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
