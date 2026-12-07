@@ -309,6 +309,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Candidato V5.3: novo laboratório e UserProperties independente, mantém RAW e cópia retomável, máximo 6000 células por bloco, primeiro bloco piloto único, seguintes até 8/65s. Leitura API restrita a userEnteredFormat/effectiveFormat numberFormat; updateCells com máscara userEnteredFormat.numberFormat preserva tipo/padrão e limpa ausência explícita. Validação mantém raw, exibição, tipos, padrões Apps Script, formatos explícitos/efetivos e ausência de fórmulas. Diagnóstico até cinco coordenadas de divergência. 15/15 testes Node com mocks aprovados (12 regressões e 3 novos). API real ainda não homologada; não garante snapshot atômico nem backup integral.
 - [ ] Instalar somente KRON_KPI_LaboratorioV53.gs, executar KRON_KPI_continuarLaboratorioV53 duas vezes, validar primeiro bloco antes de continuar. Não usar V5/V5.1/V5.2, não criar gatilhos, não executar writers/consumidores, não alterar origem ou publicar produção. Sete referências órfãs e rollback ainda pendentes. Nenhuma escrita operacional realizada.
 
+### Laboratório V5.3: primeiro bloco real aprovado — 07/12/2026 13h46
+
+- [x] Bloco piloto BD linhas 1–500 (6000 células) confirmado; 1/147 blocos copiados, 0/147 na segunda passagem de verificação, duração total reportada 25s, nenhuma divergência ou erro de memória reportado. Sem novas linhas fora do recorte em BD/fila nesse momento. Conector confirmou 16 abas e compartilhamento privado. Não equivale à homologação completa da cópia.
+- [ ] Continuar a mesma função KRON_KPI_continuarLaboratorioV53, uma execução por vez, até completar cópia e verificação. Limite 8 blocos/65s checado entre blocos, não garantia de duração máxima. Se falha permanente, interromper; se interrupção retomável, avaliar log. Não alterar código ou ponteiro, criar gatilhos ou usar laboratório antes de COPIA_VERIFICADA. Revalidar ensaio V4 em cópia isolada e preparar writer/rollback antes de qualquer recuperação operacional. Nenhuma escrita na origem reportada; commit e produção permanecem bloqueados.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
