@@ -329,6 +329,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Manifesto confirmado por conector: 147/147 blocos copiados nas 15 abas de dados, 2 VERIFICADO e 145 COPIADO aguardando segunda passagem, estado EM_COPIA, fase VERIFICACAO. Primeiras 1000 linhas BD revalidadas, 71s na execução, sem novas linhas fora do recorte reportadas. Nenhuma escrita na origem reportada. Destino ainda não homologado.
 - [ ] Continuar mesma função V5.3 até 147/147 VERIFICADO e COPIA_VERIFICADA. Interromper em falha; não editar manifesto, não executar writer/consumidor, não ativar gatilhos, enforcement ou publicação. Em seguida revalidar V4 com origem explicitamente isolada, testar transações/rollback e tratar ausências. Verificação por blocos não garante snapshot atômico; não substitui backup integral.
 
+### Automação temporária da verificação V5.3 — 07/12/2026
+
+- [x] Usuário autorizou acelerar a verificação. Complemento KRON_KPI_AutoV53.gs separado, sem substituir V5.3, vinculado ao laboratório existente e ponteiro UserProperties. Exige fase VERIFICACAO e 147 blocos copiados/verificados; gatilho único encadeado somente após progresso confirmado. Identidade do evento, UserLock e estado persistente evitam agendamentos duplicados; exclusão restrita ao handler próprio. Nenhum consumidor ou writer chamado. 15/15 testes Node com mocks aprovados; não homologado em gatilhos reais.
+- [x] Limites preventivos por ativação: 30 min acumulados (checagem entre rodadas), 80 rodadas e 4h de validade. Intervalo solicitado 15s, execução real depende do Google. Falha interrompe cadeia; timeout fatal pode deixar estado EXECUTANDO sem próximo gatilho. Cotas compartilhadas com Telegram e demais rotinas, monitorar. Não alterar manifesto, ponteiro ou gatilhos existentes.
+- [ ] Instalar somente complemento, executar KRON_KPI_iniciarAutomacaoV53 uma vez, confirmar AGENDADO e primeira rodada real. Consultar status, não executar V5.3 manualmente durante automação. Em erro ou pausa, analisar antes de reativar. Confirmar 147/147 VERIFICADO e COPIA_VERIFICADA, zero gatilhos próprios. Não publicar ou executar writers, nem ativar Enforcement. Nenhuma escrita operacional realizada; homologação transacional e recuperação de KPIs seguem pendentes.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
