@@ -319,6 +319,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Retomadas reais confirmadas sem falhas nos registros fornecidos: 31/147 blocos COPIADO, 116 PENDENTE, 0 VERIFICADO na segunda passagem. Manifesto confirmado por conector. BD 24/24 blocos (11812 linhas incluindo cabeçalho), preventivas_ativos 1/1, KPI_EVENTOS 6/14. Estado EM_COPIA, fase COPIA, 16 abas. Última execução 8 blocos/60s; houve bloco de BD com 128s, limite de tempo checado apenas entre blocos. Sem novas linhas fora do recorte reportadas.
 - [ ] Continuar V5.3 sem modificar código ou manifesto, uma execução por vez; parar em falha, transição para VERIFICACAO ou conclusão. Validação individual durante cópia não é segunda passagem integral nem snapshot atômico. Não executar consumidor/writers, não criar gatilhos ou publicar produção. Nenhuma escrita operacional reportada. Próximo gate: COPIA_VERIFICADA, ensaio V4 no laboratório isolado e homologação transacional.
 
+### Laboratório V5.3: 100 blocos copiados — 07/12/2026 14h48
+
+- [x] Manifesto confirmado por leitura independente: EM_COPIA, fase COPIA, 100/147 COPIADO, 47 PENDENTE, 0 VERIFICADO na segunda passagem. BD 24/24, preventivas_ativos 1/1, KPI_EVENTOS 14/14, KPI_PARADAS 12/12, KPI_EVENTOS_OS 12/12, KPI_AUDITORIA 37/48. Restantes: auditoria 11, checkpoint 21, fila 5, demais abas 10. Sem falhas reportadas; um registro enviado repetido e uma execução intermediária não enviada, sem impacto nos totais confirmados pelo manifesto. Última execução: seis blocos, 74s. Sem novas linhas fora do recorte reportadas.
+- [ ] Continuar KRON_KPI_continuarLaboratorioV53 sem alterações, uma execução por vez, até transição VERIFICACAO; depois completar os 147 blocos da segunda passagem e confirmar COPIA_VERIFICADA. Não executar writers/consumidores, alterar manifesto, criar gatilhos nem publicar produção. Nenhuma escrita operacional reportada. Validação por blocos não constitui snapshot atômico nem backup integral.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
