@@ -324,6 +324,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Manifesto confirmado por leitura independente: EM_COPIA, fase COPIA, 100/147 COPIADO, 47 PENDENTE, 0 VERIFICADO na segunda passagem. BD 24/24, preventivas_ativos 1/1, KPI_EVENTOS 14/14, KPI_PARADAS 12/12, KPI_EVENTOS_OS 12/12, KPI_AUDITORIA 37/48. Restantes: auditoria 11, checkpoint 21, fila 5, demais abas 10. Sem falhas reportadas; um registro enviado repetido e uma execução intermediária não enviada, sem impacto nos totais confirmados pelo manifesto. Última execução: seis blocos, 74s. Sem novas linhas fora do recorte reportadas.
 - [ ] Continuar KRON_KPI_continuarLaboratorioV53 sem alterações, uma execução por vez, até transição VERIFICACAO; depois completar os 147 blocos da segunda passagem e confirmar COPIA_VERIFICADA. Não executar writers/consumidores, alterar manifesto, criar gatilhos nem publicar produção. Nenhuma escrita operacional reportada. Validação por blocos não constitui snapshot atômico nem backup integral.
 
+### Laboratório V5.3: transferência integral e início da verificação — 07/12/2026 15h23
+
+- [x] Manifesto confirmado por conector: 147/147 blocos copiados nas 15 abas de dados, 2 VERIFICADO e 145 COPIADO aguardando segunda passagem, estado EM_COPIA, fase VERIFICACAO. Primeiras 1000 linhas BD revalidadas, 71s na execução, sem novas linhas fora do recorte reportadas. Nenhuma escrita na origem reportada. Destino ainda não homologado.
+- [ ] Continuar mesma função V5.3 até 147/147 VERIFICADO e COPIA_VERIFICADA. Interromper em falha; não editar manifesto, não executar writer/consumidor, não ativar gatilhos, enforcement ou publicação. Em seguida revalidar V4 com origem explicitamente isolada, testar transações/rollback e tratar ausências. Verificação por blocos não garante snapshot atômico; não substitui backup integral.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
