@@ -314,6 +314,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Bloco piloto BD linhas 1–500 (6000 células) confirmado; 1/147 blocos copiados, 0/147 na segunda passagem de verificação, duração total reportada 25s, nenhuma divergência ou erro de memória reportado. Sem novas linhas fora do recorte em BD/fila nesse momento. Conector confirmou 16 abas e compartilhamento privado. Não equivale à homologação completa da cópia.
 - [ ] Continuar a mesma função KRON_KPI_continuarLaboratorioV53, uma execução por vez, até completar cópia e verificação. Limite 8 blocos/65s checado entre blocos, não garantia de duração máxima. Se falha permanente, interromper; se interrupção retomável, avaliar log. Não alterar código ou ponteiro, criar gatilhos ou usar laboratório antes de COPIA_VERIFICADA. Revalidar ensaio V4 em cópia isolada e preparar writer/rollback antes de qualquer recuperação operacional. Nenhuma escrita na origem reportada; commit e produção permanecem bloqueados.
 
+### Laboratório V5.3: BD copiada e 31 blocos confirmados — 07/12/2026 14h21
+
+- [x] Retomadas reais confirmadas sem falhas nos registros fornecidos: 31/147 blocos COPIADO, 116 PENDENTE, 0 VERIFICADO na segunda passagem. Manifesto confirmado por conector. BD 24/24 blocos (11812 linhas incluindo cabeçalho), preventivas_ativos 1/1, KPI_EVENTOS 6/14. Estado EM_COPIA, fase COPIA, 16 abas. Última execução 8 blocos/60s; houve bloco de BD com 128s, limite de tempo checado apenas entre blocos. Sem novas linhas fora do recorte reportadas.
+- [ ] Continuar V5.3 sem modificar código ou manifesto, uma execução por vez; parar em falha, transição para VERIFICACAO ou conclusão. Validação individual durante cópia não é segunda passagem integral nem snapshot atômico. Não executar consumidor/writers, não criar gatilhos ou publicar produção. Nenhuma escrita operacional reportada. Próximo gate: COPIA_VERIFICADA, ensaio V4 no laboratório isolado e homologação transacional.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
