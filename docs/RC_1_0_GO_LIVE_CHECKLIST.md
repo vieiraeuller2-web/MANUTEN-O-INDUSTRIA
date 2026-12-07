@@ -335,6 +335,11 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Limites preventivos por ativação: 30 min acumulados (checagem entre rodadas), 80 rodadas e 4h de validade. Intervalo solicitado 15s, execução real depende do Google. Falha interrompe cadeia; timeout fatal pode deixar estado EXECUTANDO sem próximo gatilho. Cotas compartilhadas com Telegram e demais rotinas, monitorar. Não alterar manifesto, ponteiro ou gatilhos existentes.
 - [ ] Instalar somente complemento, executar KRON_KPI_iniciarAutomacaoV53 uma vez, confirmar AGENDADO e primeira rodada real. Consultar status, não executar V5.3 manualmente durante automação. Em erro ou pausa, analisar antes de reativar. Confirmar 147/147 VERIFICADO e COPIA_VERIFICADA, zero gatilhos próprios. Não publicar ou executar writers, nem ativar Enforcement. Nenhuma escrita operacional realizada; homologação transacional e recuperação de KPIs seguem pendentes.
 
+### Verificação V5.3: automação agendada — 07/12/2026 15h34
+
+- [x] Execução manual de KRON_KPI_iniciarAutomacaoV53 concluída: success=true, modo AGENDADO, 2/147 verificados, zero rodadas e zero segundos automáticos. Agendamento confirmado pelo retorno do usuário, ainda sem evidência de execução real do gatilho. Nenhuma autorização de commit.
+- [ ] Consultar KRON_KPI_statusAutomacaoV53 após primeira rodada; não iniciar de novo nem executar V5.3 manualmente enquanto ativa. Em pausa/falha, avaliar motivo antes de retomar. Confirmar 147/147 e COPIA_VERIFICADA, ausência de gatilho próprio pendente, preservação do Telegram. Testes transacionais, tratamento das ausências e recuperação de KPIs continuam pendentes. Nenhuma publicação autorizada.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
