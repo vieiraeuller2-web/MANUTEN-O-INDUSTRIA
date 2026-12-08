@@ -366,6 +366,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Confirmar status final da automação e zero gatilhos próprios por KRON_KPI_statusAutomacaoV53. Não reiniciar a cópia nem automação. Não confundir verificação do recorte por blocos com snapshot atômico ou backup integral. Nenhuma autorização de escrita operacional.
 - [ ] Preservar laboratório validado e preparar ensaio V4 com isolamento e guarda explícita de destino, tratar referências órfãs, validar writer e rollback antes de recuperação produtiva. Auditoria geral e saneamento seguem gate próprio, sem exclusões antes de backup e aprovação. Enforcement 6.3B e publicação continuam bloqueados.
 
+### Ensaio V4.1 isolado sobre laboratório V5.3 — 08/12/2026
+
+- [x] Usuário conferiu relatório preliminar de auditoria geral e autorizou avanço para próximos passos; não equivale a autorizar exclusões ou deploy. Laboratório V5.3 já confirmado COPIA_VERIFICADA, 147/147.
+- [x] Candidato privado KRON_KPI_EnsaioLabV41.gs e pacote preparados para NOVO projeto Apps Script separado. Dependências alcançáveis do V4 extraídas de seis módulos originais fornecidos; três seletores direcionados à fachada de leitura exclusiva do laboratório. Não contém ID da origem oficial, writers, rotinas de gatilho ou propriedades. Verifica identidade, manifesto, cobertura de grades e estabilidade. 25/25 testes locais (13 regressões V4 + 12 novos de isolamento/integridade); sintaxe Node e ZIP validados. Arquivos privados não publicados no repositório.
+- [ ] Confirmar status final da automação V5.3 (CONCLUIDO, zero gatilhos próprios) se ainda não confirmado. Executar somente KRON_KPI_ensaiarLaboratorioV41 no novo projeto e obter log. Exigir oráculo validado, ambos ensaios aptos, leituras e manifesto estáveis. Não presume paridade com HEAD atual, não revalida os 147 hashes e não comprova rollback ou gravação. Referências órfãs permanecem intactas, excluídas apenas da simulação. Preservar laboratório e preparar cópia de trabalho para testes transacionais após ensaio real. Nenhuma autorização de escrita operacional, publicação, enforcement ou saneamento destrutivo.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
