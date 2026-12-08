@@ -353,6 +353,13 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [ ] Antes de qualquer mudança destrutiva: backup integral verificável e teste de restauração, ensaio em cópia isolada, aprovação explícita do usuário por lista de mudanças, janela controlada, validação de integridade e regressão (OS, KPIs, preventivas, Telegram, lubrificação, obras, NF, serviços, autenticação e integrações). Não excluir automaticamente abas, registros ou colunas. Medir redução real de células alocadas e desempenho antes/depois.
 - [ ] Finalizar relatório de saneamento e atualizar documentação/continuidade privada; manter produção e Enforcement 6.3B bloqueados até gates pertinentes e autorização explícita. Nenhuma limpeza ou alteração de dados realizada ao registrar este plano.
 
+### Auditoria geral preliminar e segunda ativação V5.3 — 08/12/2026
+
+- [x] V5.3 AUTO reagendada às 07h36 a partir de 80/147. Consulta posterior ao manifesto confirmou 108 VERIFICADO, 39 COPIADO, fase VERIFICACAO, estado EM_COPIA. Auditoria em 45/48; BD, preventivas, eventos, paradas e eventos_OS integralmente revalidados. Estado interno do gatilho/cota não consultado.
+- [x] Inventário somente leitura antecipado a pedido do usuário: 85 abas na origem oficial, metadados e amostras iniciais consultados, soma de dimensões de grade reportada 14.717.871 células (não ocupação real; reconfirmar via Apps Script). KPI_MAO_OBRA_DIA reporta 379.744 x 26; amostra A:L com conteúdo nas linhas 1000–1002 e sem conteúdo nas linhas 100000–100002, 300000–300002 e 379742–379744. Indício de excesso de grade, não prova de intervalo integral vazio.
+- [x] Relatório preliminar e catálogo Markdown preparados, cruzando referências literais de 10 arquivos KPI disponibilizados. Classificação provisória: 35 manter, 7 otimizar, 9 avaliar arquivamento, 34 revisar. Nenhuma exclusão liberada. Preservar KPI_SIM_EVENTOS_VALIDADOS_V5 e KPI_SIM_PENDENCIAS_V5, referenciadas pelo motor histórico.
+- [ ] Completar verificação V5.3 e recuperação KPI; validar ocupação real, dependências dinâmicas, HEAD/deployment efetivo e demais módulos, backups/restauração e plano de saneamento aprovado. Nenhuma alteração na planilha oficial, nem publicação ou enforcement autorizados. Inventário não é auditoria definitiva.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
