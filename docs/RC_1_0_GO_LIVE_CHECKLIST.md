@@ -360,6 +360,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Relatório preliminar e catálogo Markdown preparados, cruzando referências literais de 10 arquivos KPI disponibilizados. Classificação provisória: 35 manter, 7 otimizar, 9 avaliar arquivamento, 34 revisar. Nenhuma exclusão liberada. Preservar KPI_SIM_EVENTOS_VALIDADOS_V5 e KPI_SIM_PENDENCIAS_V5, referenciadas pelo motor histórico.
 - [ ] Completar verificação V5.3 e recuperação KPI; validar ocupação real, dependências dinâmicas, HEAD/deployment efetivo e demais módulos, backups/restauração e plano de saneamento aprovado. Nenhuma alteração na planilha oficial, nem publicação ou enforcement autorizados. Inventário não é auditoria definitiva.
 
+### Laboratório V5.3: verificação integral concluída — 08/12/2026
+
+- [x] Consulta independente ao manifesto confirmou estado COPIA_VERIFICADA, fase VERIFICACAO, 147/147 blocos VERIFICADO nas 15 abas de dados, zero blocos pendentes. Segunda ativação avançou de 80 a 147 blocos. BD, preventivas, eventos, paradas, eventos_OS, auditoria, checkpoint, fila, lotes, itens, transações, backups, simulações e reparos revalidados.
+- [ ] Confirmar status final da automação e zero gatilhos próprios por KRON_KPI_statusAutomacaoV53. Não reiniciar a cópia nem automação. Não confundir verificação do recorte por blocos com snapshot atômico ou backup integral. Nenhuma autorização de escrita operacional.
+- [ ] Preservar laboratório validado e preparar ensaio V4 com isolamento e guarda explícita de destino, tratar referências órfãs, validar writer e rollback antes de recuperação produtiva. Auditoria geral e saneamento seguem gate próprio, sem exclusões antes de backup e aprovação. Enforcement 6.3B e publicação continuam bloqueados.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
