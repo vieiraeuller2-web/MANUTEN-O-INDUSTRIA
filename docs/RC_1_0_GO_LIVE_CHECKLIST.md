@@ -423,6 +423,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Preflight vivo somente leitura: fila oficial 1411 PENDENTE, 367 CONCLUIDO, 2 INCORPORADO_BASELINE; sete IDs ausentes na BD, nenhum ID pendente com múltiplas correspondências, 1404 itens com correspondência única (+65 frente aos 1339 do recorte V47). Lotes 13 CONCLUIDO, um CAPTURADO; 13 TX CONCLUIDA. Contagem preliminar não é classificação matemática nem snapshot atômico. Não copiar resultados V47 sobre origem; recalcular recorte atualizado e coordenar escritores.
 - [ ] Obter fontes reais da API operacional, HH/custo, automação incremental/custo e ponto de entrada do Apps Script atual (sem segredos) e confirmar paridade HEAD/versão publicada. Revisar escopos de lock, cache, rollback integral, reentrada e idempotência antes de candidato produtivo. Preservar V53/V45/V47. Nenhuma escrita oficial, exclusão, implantação ou Enforcement 6.3B autorizados.
 
+### KRON V5 — método consolidado aprovado e regressão integrada — 08/12/2026
+
+- [x] Usuário aprovou substituir rodadas fragmentadas por desenvolvimento consolidado e testes automatizados. Preservar V47 confirmada e recortes certificados; sem nova gravação oficial.
+- [x] Pacote privado KRON_V5_CONSOLIDACAO: executadas 19/19 suítes Node 22, 256/256 testes/asserções contabilizados (inclui regressões repetidas e reprodução de defeitos históricos; não significa 256 testes distintos). Inventário estático dos 19 arquivos disponíveis: 19 hashes iguais às referências, sintaxe conjunta válida, doPost localizado, doGet não localizado nesse subconjunto. Manifesto de ensaio sintético. Exportação local para revisão testada com credencial sintética e bloqueio; nenhuma credencial ou fonte enviada ao GitHub.
+- [ ] Executar pacote local via PowerShell, captura HEAD nova via clasp clone, comparar inventário completo e fontes revisadas; obter versão realmente implantada e inventário do laboratório. Wrapper Windows e CLASP autenticado ainda não testados. Não executar push, deploy, run na origem. A próxima entrega deve consolidar motor operacional, HH/custo, automação, idempotência, concorrência, restauração integral e testes em laboratório; execução remota depende de configuração autorizada da Execution API. Produção, Enforcement 6.3B e exclusões bloqueados.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
