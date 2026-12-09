@@ -442,6 +442,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Pacote privado KRON_V5_TRANSACAO, 11 testes locais de planejamento inverso e guardas aprovados. Ensaio exclusivo em clone novo do V47, reversão das regiões modificadas para V45 preparada, comparação de 15 tabelas e reaplicação do lote fechado, confirmação em execuções separadas. Limite de tamanho e tempo, marcador atômico, bloqueio diante de estado incerto; nenhuma validação real ainda. Não substitui writer HH/custo nem prova concorrência externa, nova ingestão/idempotência ou rollback oficial.
 - [ ] Executar ensaio em laboratório separado, resolver exceções de identidade e qualidade HH, desenvolver writer HH/custo atômico e automação com recorte atualizado, provar concorrência e autorização antes de qualquer recuperação produtiva. Produção e Enforcement 6.3B bloqueados.
 
+### V5 — rollback e reaplicação integral homologados; HH transacional preparado — 09/12/2026
+
+- [x] Quatro execuções reais V5 TX (75+171+201+144=591s). Rollback em 46 operações, 340734 bytes; retorno à V45 preparada, 1339 pendentes e 7 em revisão; validação integral das 15 tabelas sem divergências; reaplicação e validação integral V47 sem divergências. Conferência independente do marcador REAPLICADO no clone privado e dimensões/status de fila durante as fases. Referências preservadas; não repetir. Escopo lote fechado, valores tipados, exibição, formatos numéricos, fórmulas e dimensões; não prova concorrência externa ou recuperação produtiva.
+- [x] Candidato privado KRON_V5_HH_TRANSACIONAL, 13/13 verificações Node sintéticas: núcleo HH homologado com saída de matrizes RAW, staging original/candidato em novo clone privado, lotes RAW agrupados até 1,2MB, manifesto de hashes, publicação/rollback das quatro tabelas de saída por batch com marcador; destinos e acesso de terceiros bloqueados, leitura de cadastro/vigências apenas. A geração original é recalculada, não backup real da produção. Teste real ainda pendente; seis estados da mesma função KRONV5_ensaiarHHCustoTransacional. Sem novo gatilho ou escrita oficial. Preservar confidencialidade de staging com custo/hora.
+- [ ] Homologar HH transacional, resolver exceções de identidade e qualidade, implementar automação com recorte atualizado e concorrência, validar segurança/versão publicada. Não ativar Enforcement 6.3B nem publicar ou excluir abas oficiais.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
