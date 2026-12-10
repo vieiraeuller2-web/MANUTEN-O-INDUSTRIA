@@ -460,6 +460,12 @@ Estado em 2026-11-04: **CANDIDATO EM HOMOLOGAÇÃO**, não aprovado para produç
 - [x] Candidato privado KRON_V5_RECORTE_ATUAL: copiador V53 adaptado com namespace e ponteiro independentes, 15 abas, blocos de 6000 células, verificação dupla RAW/tipos/formatos/exibição, limites de 24 blocos e 145s por rodada; agendador de gatilho único exclusivo LAB, para em erro/sem progresso/limites. 26/26 verificações locais (16 cópia e 10 agendamento), total acumulado 338 incluindo regressões. Não é snapshot atômico nem backup completo; append BD/fila pode ficar fora do recorte. Nenhuma automação produtiva ou escrita oficial. Instalar apenas no LAB, iniciar KRONV5_iniciarRecorteAtual, consultar KRONV5_statusRecorteAtual. Aguardar confirmação real do recorte antes de adaptar planejador.
 - [ ] Novo recorte, novo planejamento/ensaio, idempotência e concorrência, exceções, validação do backup oficial, segurança e implantação. Produção e Enforcement 6.3B bloqueados.
 
+### V5 — recorte atual certificado e retomada manual — 10/12/2026
+
+- [x] Recorte atual concluído às 12:18:44: 147/147 blocos copiados e verificados, 16 abas, destino_verificado=true, recorte_verificado_por_blocos=true, origem_alterada=false, liberado_para_commit=false. Conferência independente: COPIA_VERIFICADA, 147 VERIFICADO; fila 1448 PENDENTE, 367 CONCLUIDO, 2 INCORPORADO_BASELINE; BD com 11914 linhas alocadas incluindo cabeçalho. Uma linha adicional na BD e uma na fila fora do recorte conforme log final. Não equivale a snapshot atômico ou backup integral.
+- [x] Agendador anterior ficou com contador desatualizado (25 rodadas/31 verificações, manifesto 38). Retomada manual da função de continuação confirmou avanço de 38 até 147, sem divergências registradas. Causa exata do agendador não comprovada. Não repetir cópia, preservar laboratório certificado; evitar instalação de módulos de laboratório no projeto oficial (colisão global observada).
+- [ ] Consolidar planejador V5 FINAL sobre clone do recorte certificado, atualizar classificação e controles de identidade/órfãs, validar writer e reentrada em ciclos, concorrência e rollback, reconciliar entradas posteriores antes de corte. Paralelamente fechar bloqueios P0 de segurança e homologação essencial; adiar saneamento destrutivo e melhorias não essenciais para versões posteriores. Nenhuma autorização de produção ou Enforcement 6.3B.
+
 ## Gate D — Publicação [PENDENTE]
 - [ ] Backup/tag do estado atualmente publicado e rollback testado
 - [ ] Aprovação explícita da versão e do plano de lançamento
